@@ -1,0 +1,24 @@
+# แอปที่ 2: เพิ่มไฟล์นี้ไฟล์เดียว Argo CD ก็สร้าง namespace และลงแอปให้เอง
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: hello
+  namespace: argocd
+  finalizers: [resources-finalizer.argocd.argoproj.io]
+spec:
+  project: default
+  source:
+    repoURL: https://stefanprodan.github.io/podinfo
+    chart: podinfo # chart เดียวกับแอปแรก แต่คนละชื่อ คนละห้อง
+    targetRevision: 7.1.0
+    helm:
+      valuesObject:
+        fullnameOverride: hello
+        replicaCount: 1
+        ui: { message: "แอปที่ 2 มาจาก PR", color: "#17694f" }
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: hello
+  syncPolicy:
+    syncOptions: [CreateNamespace=true]
+    automated: { prune: true, selfHeal: true }
