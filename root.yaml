@@ -1,0 +1,18 @@
+# แอปตัวแม่: บอก Argo CD ว่า "ให้เฝ้าโฟลเดอร์ apps/ ใน repo นี้"
+# ไฟล์นี้ไฟล์เดียวที่ kubectl apply ด้วยมือ และทำแค่ครั้งแรก
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: root
+  namespace: argocd
+spec:
+  project: default
+  source: # เฝ้าที่ไหน
+    repoURL: https://github.com/chanwit-devops-lab/lesson-gitops.git
+    targetRevision: main
+    path: apps
+  destination: # ไฟล์ใน apps/ เป็น "ใบสั่ง" จึงต้องไปอยู่ห้อง argocd
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated: { prune: true, selfHeal: true } # ไฟล์หาย = ลบแอป, มีคนแก้เอง = แก้กลับ

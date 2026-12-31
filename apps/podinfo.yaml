@@ -1,0 +1,24 @@
+# แอปที่ 1 เหมือนกับ app.yaml ในบทที่ 2 แต่ย้ายมาอยู่ใน GitHub
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: podinfo
+  namespace: argocd
+  finalizers: [resources-finalizer.argocd.argoproj.io] # ลบใบสั่งแล้วให้ลบของที่ลงไว้ด้วย
+spec:
+  project: default
+  source: # เอามาจากไหน
+    repoURL: https://stefanprodan.github.io/podinfo
+    chart: podinfo
+    targetRevision: 7.0.0
+    helm:
+      valuesObject:
+        replicaCount: 2
+        ui: { message: "สวัสดีจาก Argo CD" }
+        service: { type: NodePort, nodePort: 30110 } # ออกที่พอร์ต 7131
+  destination: # เอาไปลงที่ไหน
+    server: https://kubernetes.default.svc
+    namespace: demo
+  syncPolicy:
+    syncOptions: [CreateNamespace=true]
+    automated: { prune: true, selfHeal: true }

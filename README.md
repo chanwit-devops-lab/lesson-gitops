@@ -1,2 +1,17 @@
 # lesson-gitops
-Lesson 3: Argo CD deploys whatever is in apps/
+
+Repo ฝึกของบทที่ 3: Argo CD บน cluster `lesson-argocd` เฝ้าโฟลเดอร์ `apps/` ใน branch `main`
+อยากเปลี่ยนอะไรใน cluster ให้แก้ไฟล์ที่นี่ผ่าน PR ไม่ต้องสั่ง `kubectl`
+
+| ไฟล์ | คืออะไร |
+|---|---|
+| `root.yaml` | แอปตัวแม่ บอก Argo CD ให้เฝ้า `apps/` apply ด้วยมือครั้งแรกครั้งเดียว |
+| `apps/*.yaml` | 1 ไฟล์ = 1 แอป |
+
+| อยากทำ | แก้ |
+|---|---|
+| อัปหรือย้อนเวอร์ชัน | `targetRevision` ในไฟล์ของแอปนั้น |
+| เพิ่มแอป | เพิ่มไฟล์ใน `apps/` |
+| ลบแอป | ลบไฟล์นั้น |
+
+หลัง merge แล้ว Argo CD จะเห็นเองภายในราว 3 นาที
